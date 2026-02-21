@@ -1,0 +1,14 @@
+:root{--bg:#070b14;--card:#121a2b;--text:#eef3ff;--muted:#9eb0d3;--primary:#5b8cff;--primary2:#59d2ff;--radius:16px}
+*{box-sizing:border-box}html,body{margin:0;padding:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 500px at 50% -50%,#1c2c54,var(--bg));color:var(--text)}
+.container{max-width:1024px;margin:0 auto;padding:0 20px}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 20px}.logo{font-weight:800}
+.hero{padding:48px 20px 32px;text-align:center}.kicker{color:var(--primary2);font-weight:600}.hero h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin:.3em 0}.hero h1 span{background:linear-gradient(90deg,var(--primary),var(--primary2));-webkit-background-clip:text;color:transparent}
+.subtitle{color:var(--muted);max-width:760px;margin:0 auto 22px}.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.trust{margin-top:16px;color:var(--muted);font-size:.95rem}
+.btn{display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700;transition:transform .2s ease,opacity .2s ease}.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(90deg,var(--primary),var(--primary2));color:#041027}.btn-ghost{border:1px solid #334563;color:var(--text)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:20px}.card,.step,.testimonial,.faq details,.final-cta{background:rgba(18,26,43,.8);border:1px solid #283a5d;border-radius:var(--radius)}
+.card{padding:18px}.card p{color:var(--muted)}.how{padding:18px 20px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:18px}.step span{display:inline-flex;width:28px;height:28px;border-radius:999px;background:#263c67;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
+.testimonial{padding:22px 20px;margin:24px 20px;text-align:center}.testimonial blockquote{font-size:1.15rem;margin:0 0 10px}
+.faq{padding:8px 20px 20px}.faq details{padding:14px 16px;margin:10px 0}.faq summary{cursor:pointer;font-weight:600}
+.final-cta{padding:24px 20px;margin:24px 20px;text-align:center}.footer{display:flex;justify-content:space-between;align-items:center;padding:26px 20px 40px;color:var(--muted);font-size:.92rem}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:860px){.grid-3,.steps{grid-template-columns:1fr}.footer{flex-direction:column;gap:6px}}
