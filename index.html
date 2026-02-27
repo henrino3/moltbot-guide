@@ -1,86 +1,745 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MoltBot Guide — Turn WhatsApp Into Your 24/7 AI Assistant</title>
-  <meta name="description" content="MoltBot Guide helps teams set up an AI WhatsApp assistant that answers faster, qualifies leads, and scales support." />
-  <meta property="og:title" content="MoltBot Guide" />
-  <meta property="og:description" content="Deploy your AI WhatsApp assistant in days, not months." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://moltbot-guide.com" />
-  <meta property="og:image" content="https://moltbot-guide.com/og-image.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "MoltBot Guide",
-    "url": "https://moltbot-guide.com",
-    "description": "A practical guide to launch an AI-powered WhatsApp assistant for growth and support."
-  }
-  </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moltbot Guide - Build Production-Ready AI Agents in Days, Not Months</title>
+    <meta name="description" content="Expert consulting, hands-on training, and comprehensive resources for AI agent development with Moltbot.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Umami Analytics -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="1e600e31-9df5-4afc-bee6-0f1951202b94"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #F59E0B;
+            --primary-dark: #D97706;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --gradient: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            --gold-gradient: linear-gradient(90deg, #F59E0B 0%, #FBBF24 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(ellipse at top, rgba(245, 158, 11, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom right, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: #0f172a;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        /* Problem/Solution */
+        .problem-solution {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .problem-box, .solution-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        .problem-box h3, .solution-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .problem-box h3 {
+            color: #ef4444;
+        }
+
+        .solution-box h3 {
+            color: var(--primary);
+        }
+
+        .problem-box ul, .solution-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .problem-box li, .solution-box li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .problem-box li::before {
+            content: "✗";
+            position: absolute;
+            left: 0;
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        .solution-box li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .service-card li {
+            padding: 8px 0;
+            color: var(--text-muted);
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .service-card li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Why Section */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .why-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .why-card .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .why-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .why-card p {
+            color: var(--text-muted);
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .pricing-card .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 30px;
+        }
+
+        .pricing-card li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pricing-card li:last-child {
+            border-bottom: none;
+        }
+
+        .testimonials {
+            background: rgba(30, 41, 59, 0.5);
+            margin-top: 80px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .testimonial-card cite {
+            font-style: normal;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Contact Form */
+        .contact-section {
+            background: radial-gradient(ellipse at center, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 15px;
+            background: var(--gold-gradient);
+            border: none;
+            border-radius: 8px;
+            color: #0f172a;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .contact-form button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 60px 20px 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-social a:hover {
+            color: var(--primary);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .problem-solution {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header class="container nav">
-    <div class="logo">MoltBot Guide</div>
-    <a class="btn btn-ghost" href="#faq">FAQ</a>
-  </header>
-
-  <main>
-    <section class="hero container reveal">
-      <p class="kicker">AI + WhatsApp Automation</p>
-      <h1>Turn WhatsApp Into Your <span>24/7 Growth Engine</span></h1>
-      <p class="subtitle">Learn the fastest path to launching an AI assistant that captures leads, answers FAQs, and helps your team scale without adding headcount.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://wa.me/447716797744" target="_blank" rel="noopener">Get the Guide on WhatsApp</a>
-        <a class="btn btn-ghost" href="#how">See how it works</a>
-      </div>
-      <div class="trust">Trusted playbook used by operators and founders building AI-first customer journeys.</div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Build Production-Ready<br><span>AI Agents in Days</span>, Not Months</h1>
+            <p class="subtitle">Expert consulting, hands-on training, and comprehensive resources for AI agent development with Moltbot</p>
+            <div class="cta-row">
+                <a href="#services" class="btn btn-primary">Get Started</a>
+                <a href="#contact" class="btn btn-secondary">Book a Consultation</a>
+            </div>
+        </div>
     </section>
 
-    <section class="container grid-3 reveal" aria-label="Benefits">
-      <article class="card"><h3>Reply in seconds</h3><p>Automate first response and keep conversations moving even outside business hours.</p></article>
-      <article class="card"><h3>Qualify better leads</h3><p>Use smart prompts to collect key info and route warm leads to your team instantly.</p></article>
-      <article class="card"><h3>Reduce support load</h3><p>Deflect repetitive questions with consistent answers, while preserving brand tone.</p></article>
+    <!-- Problem/Solution Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Why <span>Moltbot Guide?</span></h2>
+            <div class="problem-solution">
+                <div class="problem-box">
+                    <h3>The Problem</h3>
+                    <ul>
+                        <li>Building AI agents is complex</li>
+                        <li>Limited documentation</li>
+                        <li>Steep learning curve</li>
+                        <li>Integration challenges</li>
+                        <li>No production patterns</li>
+                    </ul>
+                </div>
+                <div class="solution-box">
+                    <h3>The Solution</h3>
+                    <ul>
+                        <li>Moltbot framework simplifies development</li>
+                        <li>Expert guidance from experienced developers</li>
+                        <li>Proven patterns and best practices</li>
+                        <li>End-to-end support</li>
+                        <li>Production-ready from day one</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section id="how" class="container how reveal">
-      <h2>How it works</h2>
-      <div class="steps">
-        <div class="step"><span>1</span><h3>Connect your workflow</h3><p>Map your common customer conversations and goals.</p></div>
-        <div class="step"><span>2</span><h3>Train the assistant</h3><p>Load FAQs, tone, and qualification criteria from the guide templates.</p></div>
-        <div class="step"><span>3</span><h3>Go live and optimize</h3><p>Launch on WhatsApp, then refine with real conversation insights.</p></div>
-      </div>
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <h2 class="section-title">Our <span>Services</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Consulting</h3>
+                    <p>Expert guidance to design and implement AI agents for your specific needs.</p>
+                    <ul>
+                        <li>Architecture design</li>
+                        <li>Code review</li>
+                        <li>Performance optimization</li>
+                        <li>Integration planning</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>Training</h3>
+                    <p>Hands-on workshops and bootcamps to upskill your team.</p>
+                    <ul>
+                        <li>Beginner workshops</li>
+                        <li>Advanced bootcamps</li>
+                        <li>Corporate training</li>
+                        <li>On-site or remote</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>Content</h3>
+                    <p>Comprehensive resources from free tutorials to premium guides.</p>
+                    <ul>
+                        <li>Free tutorials (blog)</li>
+                        <li>Premium guides</li>
+                        <li>Video courses</li>
+                        <li>Case studies</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>Custom Development</h3>
+                    <p>Turnkey agent solutions built for your business requirements.</p>
+                    <ul>
+                        <li>Turnkey agent solutions</li>
+                        <li>Team augmentation</li>
+                        <li>MVP builds</li>
+                        <li>Full production systems</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="container testimonial reveal" aria-label="Social proof">
-      <blockquote>“MoltBot Guide gave us a clear blueprint. We launched in under a week and cut first-response time by over 70%.”</blockquote>
-      <p>— Operations Lead, SaaS Team</p>
+    <!-- Why Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Why Choose <span>Moltbot Guide</span></h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="icon">🚀</div>
+                    <h3>Built by Creators</h3>
+                    <p>From the team that built Moltbot — we know the framework inside and out.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon">🏭</div>
+                    <h3>Production Experience</h3>
+                    <p>Real-world production experience with enterprise-grade deployments.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon">👥</div>
+                    <h3>Active Community</h3>
+                    <p>Join a vibrant community of developers building with Moltbot.</p>
+                </div>
+                <div class="why-card">
+                    <div class="icon">🔄</div>
+                    <h3>Continuous Updates</h3>
+                    <p>Stay current with the latest features and best practices.</p>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section id="faq" class="container faq reveal">
-      <h2>Frequently asked questions</h2>
-      <details><summary>Is this technical?</summary><p>It’s built for operators and founders. Steps are practical, with templates and clear setup instructions.</p></details>
-      <details><summary>How long does setup take?</summary><p>Most teams can launch an MVP in a few days, depending on existing workflows and integrations.</p></details>
-      <details><summary>Can we keep our brand voice?</summary><p>Yes. The guide includes prompt patterns for brand tone, escalation rules, and response style.</p></details>
+    <!-- Pricing Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Simple <span>Pricing</span></h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Consulting</h3>
+                    <div class="price">$200 <span>/hour</span></div>
+                    <ul>
+                        <li><strong>1-Hour Strategy Call:</strong> $200</li>
+                        <li><strong>Architecture Review:</strong> $500</li>
+                        <li><strong>Weekly Retainer:</strong> $2,000/mo</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width: 100%; text-align: center;">Book Now</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Training</h3>
+                    <div class="price">$1,000 <span>/day</span></div>
+                    <ul>
+                        <li><strong>Workshop (1 day):</strong> $1,000</li>
+                        <li><strong>Bootcamp (5 days):</strong> $4,000</li>
+                        <li><strong>Corporate Training:</strong> Custom</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="width: 100%; text-align: center;">Book Now</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Content</h3>
+                    <div class="price">$49 <span>+</span></div>
+                    <ul>
+                        <li><strong>Free tutorials:</strong> Free</li>
+                        <li><strong>Premium guides:</strong> $49-$199</li>
+                        <li><strong>Full course:</strong> $499</li>
+                    </ul>
+                    <a href="https://getopenclaw.co" target="_blank" class="btn btn-secondary" style="width: 100%; text-align: center;">Browse Content</a>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="container final-cta reveal">
-      <h2>Ready to ship your AI WhatsApp assistant?</h2>
-      <a class="btn btn-primary" href="https://wa.me/447716797744" target="_blank" rel="noopener">Start on WhatsApp</a>
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="container">
+            <h2 class="section-title">What People <span>Say</span></h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <blockquote>"Moltbot Guide helped us launch our first AI agent in just 3 days. The consulting was invaluable."</blockquote>
+                    <cite>— Sarah Chen, CTO, TechStartup Inc.</cite>
+                </div>
+                <div class="testimonial-card">
+                    <blockquote>"The bootcamp was hands-on and practical. Our team went from zero to building production agents."</blockquote>
+                    <cite>— Michael Rodriguez, Lead Developer, FinanceCo</cite>
+                </div>
+                <div class="testimonial-card">
+                    <blockquote>"Best investment we made. The architecture review saved us months of rework."</blockquote>
+                    <cite>— Emily Watson, Product Manager, Enterprise Inc.</cite>
+                </div>
+            </div>
+        </div>
     </section>
-  </main>
 
-  <footer class="container footer">
-    <p>© <span id="year"></span> MoltBot Guide. All rights reserved.</p>
-    <a href="#">Privacy</a>
-  </footer>
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Let's <span>Connect</span></h2>
+            <form class="contact-form" action="https://formspree.io/f/xyzgkkvy" method="POST">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required placeholder="Your name">
+                
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="your@email.com">
+                
+                <label for="company">Company</label>
+                <input type="text" id="company" name="company" placeholder="Your company">
+                
+                <label for="interest">I'm interested in</label>
+                <select id="interest" name="interest">
+                    <option value="consulting">Consulting</option>
+                    <option value="training">Training</option>
+                    <option value="content">Content</option>
+                    <option value="custom">Custom Development</option>
+                </select>
+                
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required placeholder="Tell us about your project..."></textarea>
+                
+                <button type="submit">Send Message</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px; color: var(--text-muted);">
+                Or email us at: <a href="mailto:hello@moltbotguide.com" style="color: var(--primary);">hello@moltbotguide.com</a>
+            </p>
+        </div>
+    </section>
 
-  <script src="script.js"></script>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#services">Services</a>
+                <a href="#contact">Training</a>
+                <a href="https://getopenclaw.co" target="_blank">Content</a>
+                <a href="https://getopenclaw.co" target="_blank">Blog</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://x.com/openclaw" target="_blank" title="X/Twitter">𝕏</a>
+                <a href="https://linkedin.com/company/openclaw" target="_blank" title="LinkedIn">in</a>
+                <a href="https://github.com/openclaw" target="_blank" title="GitHub">⌘</a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 30px; color: var(--text-muted);">
+            <p>© 2026 Moltbot Guide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Formspree success message
+        const form = document.querySelector('.contact-form');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            });
+            if (response.ok) {
+                form.innerHTML = '<h3 style="text-align: center; color: var(--primary); margin-top: 20px;">✓ Message sent! We\'ll be in touch soon.</h3>';
+            } else {
+                alert('Something went wrong. Please try again.');
+            }
+        });
+    </script>
 </body>
 </html>

@@ -1,0 +1,23 @@
+{
+  "name": "moltbot-guide",
+  "version": "1.0.0",
+  "description": "Moltbot Guide - Build Production-Ready AI Agents in Days, Not Months",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "preview": "python3 -m http.server 8080",
+    "deploy": "vercel --prod"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/henrino3/moltbot-guide.git"
+  },
+  "keywords": [
+    "moltbot",
+    "ai-agents",
+    "openclaw",
+    "ai-development",
+    "consulting"
+  ],
+  "author": "Henry Mascot",
+  "license": "MIT"
+}
